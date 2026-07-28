@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIIT Neurocirurgia — Guia de Estudos PSU-MG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0f14;
+    --bg-elev:#161923;
+    --bg-elev-2:#1e2230;
+    --border:#2a2f40;
+    --text:#edeef3;
+    --text-muted:#9599ac;
+    --text-faint:#666c80;
+    --signal:#22d3ee;
+    --signal-dim:rgba(34,211,238,.14);
+    --good:#4ade80;
+    --warn:#fbbf24;
+    --bad:#f87171;
+    --c-clinica:#3b82f6;
+    --c-cirurgia:#f97316;
+    --c-go:#ec4899;
+    --c-pediatria:#14b8a6;
+    --c-preventiva:#a855f7;
+    --radius:14px;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(34,211,238,.08), transparent),
+      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(168,85,247,.06), transparent),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:var(--font-mono);}
+  :focus-visible{outline:2px solid var(--signal); outline-offset:2px;}
+  a{color:var(--signal);}
+  .shell{max-width:1180px;margin:0 auto;padding:28px 20px 80px;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:18px 4px 6px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--signal);
+    margin:0 0 10px;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.1rem,5vw,3.4rem);
+    letter-spacing:-.02em;
+    margin:0 0 10px;
+  }
+  .hero .sub{
+    color:var(--text-muted);
+    font-size:15px;
+    margin:0 0 16px;
+    max-width:640px;
+  }
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px;}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--border);
+    background:var(--bg-elev);
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:13px;
+    color:var(--text-muted);
+  }
+  .chip--signal{
+    border-color:rgba(34,211,238,.4);
+    background:var(--signal-dim);
+    color:var(--signal);
+    font-family:var(--font-mono);
+    font-weight:600;
+  }
+  .chip-link{text-decoration:none;font-family:var(--font-mono);cursor:pointer;transition:border-color .15s,color .15s;}
+  .chip-link:hover{border-color:var(--signal);color:var(--signal);}
+  .disclaimer-line{font-size:12.5px;color:var(--text-faint);max-width:680px;margin:0 0 4px;}
+
+  .pulse-wrap{width:100%;height:44px;margin:6px 0 8px;overflow:hidden;}
+  .pulse-wrap svg{width:100%;height:100%;display:block;}
+  .pulse-path{
+    fill:none;stroke:var(--signal);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;
+    stroke-dasharray:1400;stroke-dashoffset:1400;
+    animation:draw 2.4s ease-out forwards;
+    filter:drop-shadow(0 0 6px rgba(34,211,238,.5));
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion:reduce){ .pulse-path{animation:none;stroke-dashoffset:0;} }
+
+  /* ---------- PANELS ---------- */
+  .panel{
+    background:var(--bg-elev);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 22px 20px;
+    margin-bottom:18px;
+  }
+  .panel-title{
+    font-family:var(--font-display);
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:.01em;
+    margin:0 0 16px;
+    display:flex;align-items:center;gap:8px;
+  }
+
+  /* progress */
+  .progress-top{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:18px;}
+  .progress-num{font-family:var(--font-mono);font-size:44px;font-weight:600;color:var(--signal);line-height:1;}
+  .progress-num span{font-size:20px;color:var(--text-faint);}
+  .bar-track{flex:1;min-width:220px;height:10px;background:var(--bg-elev-2);border-radius:999px;overflow:hidden;margin-bottom:6px;}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--signal),#818cf8);border-radius:999px;transition:width .5s ease;}
+  .progress-sub{color:var(--text-muted);font-size:13px;}
+
+  .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px;}
+  .stat{background:var(--bg-elev-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+  .stat b{display:block;font-family:var(--font-mono);font-size:20px;font-weight:600;}
+  .stat span{font-size:12px;color:var(--text-muted);}
+
+  .area-bars{display:flex;flex-direction:column;gap:10px;}
+  .area-bar-row{display:grid;grid-template-columns:170px 1fr 46px;align-items:center;gap:10px;}
+  .area-bar-name{font-size:13px;color:var(--text);display:flex;align-items:center;gap:7px;}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none;}
+  .area-bar-track{height:8px;background:var(--bg-elev-2);border-radius:999px;overflow:hidden;}
+  .area-bar-fill{height:100%;border-radius:999px;transition:width .5s ease;}
+  .area-bar-pct{font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted);text-align:right;}
+
+  /* pending */
+  .pending-ok{background:var(--bg-elev);border:1px solid rgba(74,222,128,.35);color:var(--good);border-radius:var(--radius);padding:16px 20px;font-size:14px;margin-bottom:18px;}
+  .due-tag{display:block;font-family:var(--font-mono);font-size:11px;color:var(--warn);margin-bottom:4px;}
+  .pending-wrap{border-left:2px dashed rgba(251,191,36,.4);padding-left:10px;margin-bottom:2px;}
+  .more-note{font-size:12.5px;color:var(--text-faint);margin:8px 0 0;}
+
+  /* item cards (shared by day-grid + pending) */
+  .item-list{display:flex;flex-direction:column;gap:8px;}
+  .item{
+    display:flex;gap:10px;
+    background:var(--bg-elev-2);
+    border:1px solid var(--border);
+    border-left:3px solid var(--c,var(--signal));
+    border-radius:10px;
+    padding:10px 12px;
+  }
+  .item--done{opacity:.82;}
+  .item--rest,.item--empty{
+    background:transparent;border-style:dashed;color:var(--text-faint);font-size:13px;padding:12px;border-left-color:var(--border);
+  }
+  .item--exam{
+    background:linear-gradient(90deg, rgba(34,211,238,.14), transparent);
+    border:1px solid rgba(34,211,238,.4); border-left:3px solid var(--signal);
+    font-weight:600; font-size:14px; padding:12px;
+  }
+  .item--sim{border-left-color:var(--signal);}
+  .tag{
+    flex:none;
+    font-family:var(--font-mono);
+    font-size:10.5px;font-weight:600;color:#0b0d12;
+    padding:3px 6px;border-radius:5px;height:fit-content;
+  }
+  .item-main{flex:1;min-width:0;}
+  .item-name{margin:0 0 6px;font-size:13.5px;line-height:1.35;}
+  .badge{
+    font-family:var(--font-mono);font-size:10px;color:var(--text-muted);
+    background:var(--bg-elev);border:1px solid var(--border);
+    padding:1px 6px;border-radius:5px;margin-left:6px;
+  }
+  .warn-line{font-size:12px;color:var(--warn);margin:0 0 6px;}
+  .summary-line{margin:0;font-size:13px;}
+  .pct-good{color:var(--good);}
+  .pct-ok{color:var(--signal);}
+  .pct-warn{color:var(--warn);}
+  .pct-bad{color:var(--bad);}
+
+  .chk{display:inline-flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;color:var(--text);}
+  .chk input{width:16px;height:16px;accent-color:var(--signal);cursor:pointer;}
+  .link-btn{
+    background:none;border:none;color:var(--signal);font-size:12px;cursor:pointer;padding:2px 0;
+    text-decoration:underline; text-underline-offset:2px; font-family:var(--font-body);
+  }
+
+  .qform{margin-top:8px;padding:10px;background:var(--bg-elev);border:1px solid var(--border);border-radius:8px;}
+  .qform-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .qform-row label,.sim-row label{font-size:12px;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;}
+  .qform-row input,.sim-row input{
+    width:90px;background:var(--bg-elev-2);border:1px solid var(--border);border-radius:6px;
+    color:var(--text);padding:6px 8px;font-family:var(--font-mono);font-size:13px;
+  }
+  .sim-row{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+  .sim-row .tag{color:#0b0d12;}
+  .qform-error{color:var(--bad);font-size:12px;margin:4px 0;}
+  .btn-save{
+    background:var(--signal);color:#062226;border:none;border-radius:7px;
+    padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body);
+  }
+  .btn-save:hover{filter:brightness(1.08);}
+
+  /* week schedule */
+  .week-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+  .nav-btn{
+    background:var(--bg-elev-2);border:1px solid var(--border);color:var(--text);
+    border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:var(--font-body);
+  }
+  .nav-btn:hover{border-color:var(--signal);color:var(--signal);}
+  #week-label{font-family:var(--font-mono);font-size:14px;color:var(--text);flex:1;text-align:center;min-width:200px;}
+  .week-theme{font-size:13px;color:var(--text-muted);margin:10px 0 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .theme-label{color:var(--text-faint);}
+  .week-theme .chip{border:1px solid;background:transparent;padding:3px 10px;font-size:12px;}
+
+  .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:start;}
+  .day-card{
+    background:var(--bg-elev-2);border:1px solid var(--border);border-radius:10px;
+    padding:10px;min-height:90px;display:flex;flex-direction:column;gap:8px;
+  }
+  .day-card--today{border-color:var(--signal); box-shadow:0 0 0 1px rgba(34,211,238,.35);}
+  .day-card--rest{background:rgba(255,255,255,.02);}
+  .day-card--exam{background:rgba(34,211,238,.08); border-color:var(--signal);}
+  .day-card__date{
+    font-family:var(--font-mono);font-size:12px;color:var(--text-muted);
+    display:flex;align-items:center;gap:6px;padding-bottom:4px;border-bottom:1px solid var(--border);
+  }
+  .today-tag{background:var(--signal);color:#062226;font-size:10px;padding:1px 6px;border-radius:5px;font-weight:600;}
+  .day-card__body{display:flex;flex-direction:column;gap:6px;}
+  .day-card__body .item{padding:8px 9px;}
+  .day-card__body .item-name{font-size:12.5px;}
+
+  @media (max-width:920px){
+    .week-grid{grid-template-columns:1fr;}
+    .area-bar-row{grid-template-columns:130px 1fr 40px;}
+  }
+
+  /* performance */
+  .chart-svg{width:100%;height:auto;display:block;}
+  .chart-label{fill:var(--text-muted);font-size:11px;font-family:var(--font-mono);}
+  .chart-num{fill:var(--text);font-size:13px;font-family:var(--font-mono);font-weight:600;}
+  .chart-pct{font-size:11px;font-family:var(--font-mono);font-weight:600;}
+  table.perf-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px;}
+  table.perf-table th{text-align:left;color:var(--text-faint);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid var(--border);}
+  table.perf-table td{padding:9px 10px;border-bottom:1px solid var(--border);}
+  .status{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid;}
+  .status.pct-good{border-color:rgba(74,222,128,.4);}
+  .status.pct-bad{border-color:rgba(248,113,113,.4);}
+
+  /* footer */
+  .footer{margin-top:28px;}
+  .footer details{
+    background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px 20px;margin-bottom:16px;font-size:13.5px;color:var(--text-muted);
+  }
+  .footer summary{cursor:pointer;color:var(--text);font-weight:600;font-family:var(--font-display);font-size:14px;}
+  .footer details p{margin:10px 0 0;}
+  .footer-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .foot-btn{
+    background:var(--bg-elev-2);border:1px solid var(--border);color:var(--text-muted);
+    border-radius:8px;padding:8px 14px;font-size:12.5px;cursor:pointer;font-family:var(--font-body);
+  }
+  .foot-btn:hover{color:var(--text);border-color:var(--signal);}
+  .storage-banner{
+    background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:var(--warn);
+    border-radius:10px;padding:10px 14px;font-size:12.5px;margin-bottom:16px;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <p class="eyebrow">PRM Neurocirurgia · Santa Casa de Montes Claros/MG · Acesso via PSU-MG</p>
+    <h1>HIIT NEUROCIRURGIA</h1>
+    <p class="sub">Intensivo de 17 semanas em ciclos curtos de estudo + questões + revisão espaçada, cobrindo as 5 grandes áreas cobradas na prova objetiva de acesso direto do PSU-MG.</p>
+    <div class="hero-meta">
+      <a href="index.html" class="chip chip-link">← Núcleo</a>
+      <span class="chip chip--signal" id="countdown-chip">carregando…</span>
+      <span class="chip">Início: 27/07/2026</span>
+      <span class="chip">Prova: 22/11/2026 · Belo Horizonte / Uberaba / Goiânia</span>
+    </div>
+    <p class="disclaimer-line">Data da prova confirmada pela AREMG em comunicado oficial (edital completo 2026/2027 ainda não publicado, previsto para setembro/2026 — confira o texto completo em "Sobre esta prova", no rodapé).</p>
+    <div class="pulse-wrap" aria-hidden="true">
+      <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+        <path class="pulse-path" d="M0,32 L260,32 L280,10 L300,54 L320,4 L340,58 L360,32 L520,32 L540,20 L560,44 L580,32 L760,32 L780,12 L800,52 L820,6 L840,56 L860,32 L1200,32"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ================= PROGRESSO ================= -->
+  <section class="panel">
+    <h2 class="panel-title">📊 Progresso do intensivo</h2>
+    <div class="progress-top">
+      <div class="progress-num" id="progress-num">0<span>%</span></div>
+      <div style="flex:1;min-width:220px;">
+        <div class="bar-track"><div class="bar-fill" id="bar-fill" style="width:0%"></div></div>
+        <div class="progress-sub" id="progress-sub">carregando…</div>
+      </div>
+    </div>
+    <div class="stats-row" id="stats-row"></div>
+    <div class="area-bars" id="area-bars"></div>
+  </section>
+
+  <!-- ================= PENDÊNCIAS + CRONOGRAMA ================= -->
+  <div id="pending-panel"></div>
+
+  <section class="panel">
+    <h2 class="panel-title">🗓 Cronograma semanal</h2>
+    <div class="week-nav">
+      <button class="nav-btn" data-act="prevweek">◀ anterior</button>
+      <span id="week-label" class="mono">—</span>
+      <button class="nav-btn" data-act="nextweek">próxima ▶</button>
+      <button class="nav-btn" data-act="gotoday">📍 ir para hoje</button>
+    </div>
+    <div class="week-theme" id="week-theme"></div>
+    <div class="week-grid" id="week-grid">Carregando cronograma…</div>
+  </section>
+
+  <!-- ================= DESEMPENHO ================= -->
+  <section class="panel">
+    <h2 class="panel-title">📈 Painel de desempenho por grande área</h2>
+    <div id="perf-chart"></div>
+    <table class="perf-table">
+      <thead><tr><th>Área</th><th>Tópicos estudados</th><th>Questões feitas</th><th>% de acerto</th><th>Status</th></tr></thead>
+      <tbody id="perf-table-body"></tbody>
+    </table>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="storage-banner" id="storage-banner" hidden>
+      ⚠ Não foi possível salvar seu progresso automaticamente neste ambiente. Use os botões "Exportar backup" abaixo com frequência para não perder seus dados — e "Importar backup" para restaurá-los na próxima vez.
+    </div>
+    <details>
+      <summary>ℹ Sobre esta prova e como este guia foi montado</summary>
+      <p>O PSU-MG é o processo seletivo unificado de residência médica de Minas Gerais, organizado pela AREMG. Para vagas de <strong>acesso direto</strong> — categoria em que se enquadra Neurocirurgia (R1) — a prova objetiva é composta por questões distribuídas igualmente entre as <strong>5 grandes áreas da medicina</strong>: Clínica Médica, Cirurgia Geral, Ginecologia e Obstetrícia, Pediatria e Medicina Preventiva e Social. Não há prova específica de Neurocirurgia nesta fase — por isso o intensivo é 100% dedicado às grandes áreas, que é o que efetivamente decide sua classificação.</p>
+      <p>A AREMG confirmou oficialmente, por comunicado antecipado, que a prova objetiva do PSU-MG 2026/2027 será aplicada em <strong>22/11/2026</strong>. O edital completo (vagas, inscrições, taxa) é esperado para setembro/2026, seguindo o padrão dos ciclos anteriores. Assim que ele for publicado, revise as datas deste guia contra o documento oficial em aremg.org.br.</p>
+      <p>Os temas sugeridos refletem os assuntos historicamente mais recorrentes em provas de residência com este mesmo formato generalista (5 grandes áreas), como cardiologia/nefrologia em Clínica Médica, abdome agudo e tempos cirúrgicos em Cirurgia, síndromes hipertensivas e hemorragias em GO, vacinação e emergências em Pediatria, e epidemiologia clínica em Preventiva.</p>
+      <p>O algoritmo de revisão espaçada ajusta o próximo intervalo de estudo com base no seu % de acerto: desempenho ≥85% avança dois estágios do intervalo, 70–84% avança um estágio, 50–69% repete o intervalo atual, e abaixo de 50% reinicia o ciclo em 1 dia — refletindo a curva de esquecimento e o efeito de espaçamento amplamente descritos na literatura de aprendizagem.</p>
+    </details>
+    <div class="footer-actions">
+      <button class="foot-btn" data-act="export">⬇ Exportar backup (.json)</button>
+      <button class="foot-btn" data-act="import">⬆ Importar backup</button>
+      <button class="foot-btn" data-act="resetall">↺ Reiniciar progresso</button>
+      <input type="file" id="import-input" accept="application/json" hidden>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   1. DADOS BASE
+   ============================================================ */
+const AREAS = {
+  clinica:   {name:'Clínica Médica',                 color:'var(--c-clinica)',   hex:'#3b82f6', abbr:'CM'},
+  cirurgia:  {name:'Cirurgia Geral',                  color:'var(--c-cirurgia)',  hex:'#f97316', abbr:'CG'},
+  go:        {name:'Ginecologia e Obstetrícia',       color:'var(--c-go)',        hex:'#ec4899', abbr:'GO'},
+  pediatria: {name:'Pediatria',                       color:'var(--c-pediatria)', hex:'#14b8a6', abbr:'PED'},
+  preventiva:{name:'Medicina Preventiva e Social',    color:'var(--c-preventiva)',hex:'#a855f7', abbr:'MPS'},
+};
+
+const AREA_TOPICS = {
+  clinica:[
+    'Síndromes coronarianas agudas (IAM, angina instável)',
+    'Insuficiência cardíaca aguda e crônica',
+    'Hipertensão arterial sistêmica e crise hipertensiva',
+    'Arritmias cardíacas (fibrilação atrial e taquiarritmias)',
+    'Pneumonia adquirida na comunidade',
+    'DPOC e asma — exacerbações',
+    'Tromboembolismo pulmonar',
+    'Diabetes mellitus — diagnóstico e complicações agudas',
+    'Distúrbios da tireoide (hipo/hipertireoidismo)',
+    'Injúria renal aguda',
+    'Doença renal crônica',
+    'Distúrbios hidroeletrolíticos e ácido-básicos',
+    'Hemorragia digestiva alta e doença péptica',
+    'Cirrose hepática e suas complicações',
+    'Pancreatite aguda — abordagem clínica',
+    'Sepse e choque séptico',
+    'Infecção do trato urinário e pielonefrite',
+    'Meningites',
+    'HIV/AIDS e infecções oportunistas',
+    'Arboviroses (dengue, zika, chikungunya)',
+    'Anemias (ferropriva e megaloblástica)',
+    'LES e artrite reumatoide',
+  ],
+  cirurgia:[
+    'Apendicite aguda',
+    'Abdome agudo obstrutivo',
+    'Abdome agudo perfurativo',
+    'Colelitíase e colecistite aguda',
+    'Pancreatite aguda — abordagem cirúrgica',
+    'Doença diverticular do cólon',
+    'Trauma abdominal e ATLS',
+    'Trauma torácico',
+    'Queimaduras',
+    'Hérnias da parede abdominal',
+    'DRGE e megaesôfago',
+    'Câncer gástrico e colorretal',
+    'Pré e pós-operatório / tempos cirúrgicos',
+    'Cicatrização de feridas',
+    'Nódulo de tireoide e câncer de tireoide',
+    'Doenças cirúrgicas da mama',
+    'Litíase urinária e retenção urinária aguda',
+  ],
+  go:[
+    'Assistência pré-natal de baixo risco',
+    'Pré-eclâmpsia e eclâmpsia',
+    'Diabetes mellitus gestacional',
+    'Abortamento, gravidez ectópica e mola hidatiforme',
+    'Placenta prévia e descolamento prematuro de placenta',
+    'Trabalho de parto e mecanismo de parto',
+    'Distócias e parto operatório',
+    'Hemorragia pós-parto',
+    'Infecção puerperal',
+    'Câncer de colo uterino e rastreamento',
+    'Câncer de mama — rastreamento',
+    'Vulvovaginites e doença inflamatória pélvica',
+    'Métodos contraceptivos',
+    'Climatério e menopausa',
+    'Sangramento uterino anormal',
+  ],
+  pediatria:[
+    'Reanimação neonatal',
+    'Icterícia neonatal',
+    'Triagem neonatal (pezinho, olhinho, orelhinha)',
+    'Crescimento, desenvolvimento e puericultura',
+    'Calendário vacinal (PNI)',
+    'Doenças exantemáticas',
+    'Bronquiolite e pneumonia na infância',
+    'Asma na infância',
+    'Diarreia aguda e desidratação',
+    'Desnutrição e obesidade infantil',
+    'Aleitamento materno',
+    'Emergências pediátricas e PCR',
+    'Otite e faringoamigdalite',
+    'ITU e verminoses na infância',
+  ],
+  preventiva:[
+    'Epidemiologia clínica (sensibilidade, especificidade, VPP/VPN)',
+    'Delineamento de estudos epidemiológicos',
+    'Indicadores de saúde (mortalidade infantil e materna)',
+    'SUS — princípios e diretrizes',
+    'Vigilância epidemiológica e notificação compulsória',
+    'Bioética médica',
+    'Atenção primária à saúde',
+    'Imunização em saúde pública',
+  ],
+};
+
+const START_DATE = new Date(2026,6,27);   // 27/07/2026 (segunda)
+const EXAM_DATE  = new Date(2026,10,22);  // 22/11/2026 (domingo)
+const TOTAL_WEEKS = 17;
+const STAGE_DAYS = [1,3,7,16,35,70];
+const WEEKDAY_LABELS = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+
+const SIMULADOS = [3,6,9,12,14,16].map((week,i)=>{
+  const dateISO = fmtISO(addDays(START_DATE,(week-1)*7+5));
+  const names = [
+    'Simulado 1 — prova anterior do PSU-MG (íntegra, cronometrada)',
+    'Simulado 2 — prova generalista similar (IPSEMG/SUS-SP, cronometrada)',
+    'Simulado 3 — prova anterior do PSU-MG (íntegra, cronometrada)',
+    'Simulado 4 — prova generalista similar, cronometrada (4h)',
+    'Simulado 5 — prova anterior do PSU-MG, cronometrada (4h)',
+    'Simulado 6 — simulado final, cronometrado (4h)',
+  ];
+  return {id:'sim'+(i+1), week, dateISO, name:names[i]};
+});
+
+/* ============================================================
+   2. UTILITÁRIOS DE DATA
+   ============================================================ */
+function pad(n){ return String(n).padStart(2,'0'); }
+function fmtISO(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function fmtBR(d){ return pad(d.getDate())+'/'+pad(d.getMonth()+1); }
+function parseISO(iso){ const p=iso.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
+function addDays(d,n){ const r=new Date(d); r.setDate(r.getDate()+n); return r; }
+function startOfDay(d){ const r=new Date(d); r.setHours(0,0,0,0); return r; }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function toPct(correct,total){ return Math.round((correct/total)*1000)/10; }
+function pctClass(pct){ return pct>=85?'pct-good':pct>=70?'pct-ok':pct>=50?'pct-warn':'pct-bad'; }
+function hashCode(str){ let h=0; for(let i=0;i<str.length;i++){ h=(h*31+str.charCodeAt(i))|0; } return Math.abs(h); }
+
+/* ============================================================
+   3. MONTAGEM DO CURRÍCULO (76 tópicos interleaved nas 5 áreas)
+   ============================================================ */
+let TOPICS = [];
+let TOPICS_MAP = {};
+const SIMULADOS_MAP = Object.fromEntries(SIMULADOS.map(s=>[s.id,s]));
+
+function buildStudySlots(){
+  const simSet = new Set(SIMULADOS.map(s=>s.dateISO));
+  const slots = [];
+  for(let w=1; w<=10; w++){
+    const weekStart = addDays(START_DATE,(w-1)*7);
+    for(let dow=0; dow<6; dow++){ // seg..sáb
+      const date = addDays(weekStart,dow);
+      const iso = fmtISO(date);
+      if(simSet.has(iso)) continue;
+      slots.push(iso);
+    }
+  }
+  return slots.map((iso,idx)=>({iso, cap:(idx%3===2)?2:1}));
+}
+
+function buildSchedule(){
+  const order = [];
+  Object.keys(AREA_TOPICS).forEach(areaKey=>{
+    const arr = AREA_TOPICS[areaKey];
+    arr.forEach((name,i)=>{
+      order.push({
+        id: areaKey.slice(0,2)+String(i+1).padStart(2,'0'),
+        area: areaKey,
+        name: name,
+        pos: (i+0.5)/arr.length,
+      });
+    });
+  });
+  order.sort((a,b)=>a.pos-b.pos);
+
+  const slots = buildStudySlots();
+  let slotPointer=0, filled=0;
+  order.forEach(topic=>{
+    while(slotPointer<slots.length-1 && filled>=slots[slotPointer].cap){
+      slotPointer++; filled=0;
+    }
+    topic.assignedDate = slots[slotPointer].iso;
+    filled++;
+  });
+
+  TOPICS = order;
+  TOPICS_MAP = Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+}
+
+/* ============================================================
+   4. ESTADO (persistência via window.storage, com fallback)
+   ============================================================ */
+let state = {topics:{}, simulados:{}};
+let storageAvailable = true;
+const openForms = new Set(); // controla quais "caixas" de questões estão abertas (não persistido)
+let currentWeek = 1;
+
+function defaultTopicState(id){
+  return {id, studied:false, studiedDate:null, rounds:[], stageIndex:-1, nextReviewDate:null, needsRestudy:false};
+}
+
+function ensureDefaults(){
+  TOPICS.forEach(t=>{ if(!state.topics[t.id]) state.topics[t.id]=defaultTopicState(t.id); });
+  SIMULADOS.forEach(s=>{ if(state.simulados[s.id]===undefined) state.simulados[s.id]=null; });
+}
+
+async function loadState(){
+  let loaded = null;
+  try{
+    if(window.storage && window.storage.get){
+      const r = await window.storage.get('hiit_neuro_state', false);
+      if(r && r.value) loaded = JSON.parse(r.value);
+    } else {
+      const raw = window.localStorage.getItem('hiit_neuro_state');
+      if(raw) loaded = JSON.parse(raw);
+    }
+  }catch(e){
+    try{
+      const raw = window.localStorage.getItem('hiit_neuro_state');
+      if(raw) loaded = JSON.parse(raw);
+    }catch(e2){ storageAvailable=false; }
+  }
+  state = loaded || {topics:{}, simulados:{}};
+  ensureDefaults();
+  if(!storageAvailable){ document.getElementById('storage-banner').hidden=false; }
+}
+
+async function saveState(){
+  try{
+    if(window.storage && window.storage.set){
+      await window.storage.set('hiit_neuro_state', JSON.stringify(state), false);
+    } else {
+      window.localStorage.setItem('hiit_neuro_state', JSON.stringify(state));
+    }
+  }catch(e){
+    try{
+      window.localStorage.setItem('hiit_neuro_state', JSON.stringify(state));
+    }catch(e2){
+      storageAvailable=false;
+      document.getElementById('storage-banner').hidden=false;
+    }
+  }
+}
+
+function persistAndRefresh(){ saveState(); renderAll(); }
+
+/* ============================================================
+   5. LÓGICA DE REVISÃO ESPAÇADA (baseada em % de acerto)
+   ============================================================ */
+function computeNextReview(st, roundDateISO, pct){
+  let stageIdx = st.stageIndex;
+  let nextIdx;
+  if(pct<50)      nextIdx = 0;
+  else if(pct<70) nextIdx = Math.max(stageIdx,0);
+  else if(pct<85) nextIdx = Math.min(stageIdx+1, STAGE_DAYS.length-1);
+  else            nextIdx = Math.min(stageIdx+2, STAGE_DAYS.length-1);
+  st.stageIndex = nextIdx;
+
+  let date = addDays(parseISO(roundDateISO), STAGE_DAYS[nextIdx]);
+  while(date.getDay()===0 && fmtISO(date)!==fmtISO(EXAM_DATE)){ date = addDays(date,1); }
+  if(date >= EXAM_DATE){
+    const week17Mon = addDays(START_DATE, 16*7);
+    date = addDays(week17Mon, hashCode(st.id)%5); // cai em seg-sex da semana 17
+  }
+  st.nextReviewDate = fmtISO(date);
+  return st.nextReviewDate;
+}
+
+function saveRound(id, total, correct, isReview, forcedDateISO){
+  const st = state.topics[id];
+  const pct = toPct(correct,total);
+  const roundDateISO = forcedDateISO || fmtISO(new Date());
+  const type = st.rounds.length===0 ? 'initial' : 'review';
+  st.rounds.push({date:roundDateISO, total, correct, pct, type, stageBefore:st.stageIndex});
+  st.needsRestudy = pct<50;
+  computeNextReview(st, roundDateISO, pct);
+}
+
+function toggleStudied(id, checked){
+  const st = state.topics[id];
+  st.studied = checked;
+  if(checked && !st.studiedDate) st.studiedDate = fmtISO(new Date());
+  persistAndRefresh();
+}
+
+function editInitial(id){
+  const st = state.topics[id];
+  if(st.rounds.length===0) return;
+  const last = st.rounds.pop();
+  st.stageIndex = last.stageBefore;
+  st.needsRestudy = false;
+  st.nextReviewDate = null;
+  openForms.add('q:'+id);
+  persistAndRefresh();
+}
+
+function editReview(id, dateISO){
+  const st = state.topics[id];
+  const last = st.rounds[st.rounds.length-1];
+  if(!last || last.type!=='review') return;
+  st.rounds.pop();
+  st.stageIndex = last.stageBefore;
+  st.needsRestudy = false;
+  st.nextReviewDate = dateISO;
+  openForms.add('r:'+id+':'+dateISO);
+  persistAndRefresh();
+}
+
+function saveSimulado(id, perArea){
+  state.simulados[id] = {done:true, savedAt:fmtISO(new Date()), perArea};
+  openForms.delete('s:'+id);
+  persistAndRefresh();
+}
+
+function editSimulado(id){
+  openForms.add('s:'+id);
+  renderAll();
+}
+
+/* ============================================================
+   6. CÁLCULOS DERIVADOS
+   ============================================================ */
+function computeProgress(){
+  let done=0;
+  const total = TOPICS.length*2 + SIMULADOS.length;
+  TOPICS.forEach(t=>{
+    const st = state.topics[t.id];
+    if(st.studied) done++;
+    if(st.rounds.length>0) done++;
+  });
+  SIMULADOS.forEach(s=>{ if(state.simulados[s.id] && state.simulados[s.id].done) done++; });
+  return {done, total, pct: total? Math.round(done/total*1000)/10 : 0};
+}
+
+function computeAreaStats(){
+  const stats = {};
+  Object.keys(AREAS).forEach(k=>stats[k]={total:0,correct:0,topicsDone:0,topicsTotal:0});
+  TOPICS.forEach(t=>{
+    stats[t.area].topicsTotal++;
+    const st = state.topics[t.id];
+    if(st.studied) stats[t.area].topicsDone++;
+    st.rounds.forEach(r=>{ stats[t.area].total+=Number(r.total); stats[t.area].correct+=Number(r.correct); });
+  });
+  SIMULADOS.forEach(s=>{
+    const st = state.simulados[s.id];
+    if(st && st.perArea){
+      Object.keys(st.perArea).forEach(a=>{
+        const pa = st.perArea[a];
+        if(pa && pa.total){ stats[a].total+=Number(pa.total||0); stats[a].correct+=Number(pa.correct||0); }
+      });
+    }
+  });
+  return stats;
+}
+
+function computeOverallQuestionStats(){
+  const stats = computeAreaStats();
+  let total=0, correct=0;
+  Object.keys(stats).forEach(k=>{ total+=stats[k].total; correct+=stats[k].correct; });
+  return {total, correct, pct: total? toPct(correct,total) : null};
+}
+
+function computeReviewsDoneCount(){
+  let n=0;
+  TOPICS.forEach(t=>{ n += state.topics[t.id].rounds.filter(r=>r.type==='review').length; });
+  return n;
+}
+
+function computeCurrentWeekIndex(){
+  const today = startOfDay(new Date());
+  if(today < START_DATE) return 1;
+  const diff = Math.floor((today - START_DATE)/86400000);
+  return clamp(Math.floor(diff/7)+1, 1, TOTAL_WEEKS);
+}
+
+function computePending(){
+  const todayISO = fmtISO(startOfDay(new Date()));
+  const items = [];
+  TOPICS.forEach(t=>{
+    const st = state.topics[t.id];
+    if(!st.studied && t.assignedDate < todayISO){
+      items.push({kind:'study', id:t.id, dueISO:t.assignedDate});
+    } else if(st.studied && st.rounds.length===0 && t.assignedDate < todayISO){
+      items.push({kind:'study', id:t.id, dueISO:t.assignedDate});
+    }
+    if(st.nextReviewDate && st.nextReviewDate < todayISO){
+      items.push({kind:'review', id:t.id, dueISO:st.nextReviewDate});
+    }
+  });
+  SIMULADOS.forEach(s=>{
+    const st = state.simulados[s.id];
+    if((!st || !st.done) && s.dateISO < todayISO){
+      items.push({kind:'simulado', id:s.id, dueISO:s.dateISO});
+    }
+  });
+  items.sort((a,b)=> a.dueISO<b.dueISO? -1 : a.dueISO>b.dueISO? 1 : 0);
+  return items;
+}
+
+/* ============================================================
+   7. RENDER — cartões de item (reaproveitados em cronograma + pendências)
+   ============================================================ */
+function formHTML(kind, id, dateISO){
+  const uid = kind+'-'+id+'-'+(dateISO||'x');
+  return '<div class="qform">'
+    +'<div class="qform-row">'
+    +'<label>Questões feitas<input type="number" min="0" inputmode="numeric" id="tot-'+uid+'"></label>'
+    +'<label>Acertos<input type="number" min="0" inputmode="numeric" id="cor-'+uid+'"></label>'
+    +'</div>'
+    +'<p class="qform-error" id="err-'+uid+'" hidden></p>'
+    +'<button type="button" class="btn-save" data-act="'+kind+'" data-id="'+id+'" data-date="'+(dateISO||'')+'" data-uid="'+uid+'">Salvar resultado</button>'
+    +'</div>';
+}
+
+function studyCardHTML(topic){
+  const st = state.topics[topic.id];
+  const area = AREAS[topic.area];
+  let inner;
+  if(!st.studied){
+    inner = '<p class="item-name">'+topic.name+'</p>'
+      +'<label class="chk"><input type="checkbox" data-act="study" data-id="'+topic.id+'"> Estudei</label>';
+  } else if(st.rounds.length===0){
+    const key = 'q:'+topic.id;
+    const open = openForms.has(key);
+    inner = '<p class="item-name">'+topic.name+' <span class="badge">estudado</span></p>'
+      +'<label class="chk"><input type="checkbox" data-act="toggle" data-key="'+key+'" '+(open?'checked':'')+'> Fazer questões</label>';
+    if(open) inner += formHTML('save', topic.id, '');
+  } else {
+    const r0 = st.rounds[0];
+    inner = '<p class="item-name">'+topic.name+'</p>'
+      +'<p class="summary-line '+pctClass(r0.pct)+'">✅ Estudado · 1ª rodada '+r0.correct+'/'+r0.total+' ('+r0.pct+'%)</p>'
+      +'<button type="button" class="link-btn" data-act="editfirst" data-id="'+topic.id+'">editar</button>';
+  }
+  return '<div class="item" style="--c:'+area.hex+'"><span class="tag" style="background:'+area.hex+'">'+area.abbr+'</span><div class="item-main">'+inner+'</div></div>';
+}
+
+function reviewCardHTML(topic, dateISO){
+  const st = state.topics[topic.id];
+  const area = AREAS[topic.area];
+  const key = 'r:'+topic.id+':'+dateISO;
+  const open = openForms.has(key);
+  const warn = st.needsRestudy ? '<p class="warn-line">⚠ Desempenho baixo na última rodada — reforce a teoria antes de responder.</p>' : '';
+  let inner = '<p class="item-name">🔁 Revisão: '+topic.name+' <span class="badge">rodada '+(st.rounds.length+1)+'</span></p>'
+    + warn
+    + '<label class="chk"><input type="checkbox" data-act="toggle" data-key="'+key+'" '+(open?'checked':'')+'> Fiz a revisão</label>';
+  if(open) inner += formHTML('saverev', topic.id, dateISO);
+  return '<div class="item" style="--c:'+area.hex+'"><span class="tag" style="background:'+area.hex+'">'+area.abbr+'</span><div class="item-main">'+inner+'</div></div>';
+}
+
+function reviewDoneHTML(topic, round){
+  const area = AREAS[topic.area];
+  const isLast = (state.topics[topic.id].rounds[state.topics[topic.id].rounds.length-1] === round);
+  const editBtn = isLast ? '<button type="button" class="link-btn" data-act="editreview" data-id="'+topic.id+'" data-date="'+round.date+'">editar</button>' : '';
+  return '<div class="item item--done" style="--c:'+area.hex+'"><span class="tag" style="background:'+area.hex+'">'+area.abbr+'</span>'
+    +'<div class="item-main"><p class="item-name">🔁 Revisão: '+topic.name+'</p>'
+    +'<p class="summary-line '+pctClass(round.pct)+'">✅ '+round.correct+'/'+round.total+' ('+round.pct+'%)</p>'+editBtn+'</div></div>';
+}
+
+function simuladoFormHTML(sim){
+  const st = state.simulados[sim.id] || {};
+  const pa = st.perArea || {};
+  const rows = Object.keys(AREAS).map(k=>{
+    const a = AREAS[k];
+    const v = pa[k] || {};
+    return '<div class="sim-row"><span class="tag" style="background:'+a.hex+'">'+a.abbr+'</span>'
+      +'<label>Questões<input type="number" min="0" id="simtot-'+k+'-'+sim.id+'" value="'+(v.total!=null?v.total:'')+'"></label>'
+      +'<label>Acertos<input type="number" min="0" id="simcor-'+k+'-'+sim.id+'" value="'+(v.correct!=null?v.correct:'')+'"></label></div>';
+  }).join('');
+  return '<div class="qform">'+rows
+    +'<p class="qform-error" id="simerr-'+sim.id+'" hidden></p>'
+    +'<button type="button" class="btn-save" data-act="savesim" data-id="'+sim.id+'">Salvar simulado</button></div>';
+}
+
+function simuladoCardHTML(sim){
+  const st = state.simulados[sim.id];
+  const key = 's:'+sim.id;
+  const open = openForms.has(key);
+  if(st && st.done && !open){
+    let tot=0, cor=0;
+    Object.values(st.perArea||{}).forEach(v=>{ tot+=Number(v.total||0); cor+=Number(v.correct||0); });
+    const pct = tot>0 ? toPct(cor,tot) : 0;
+    return '<div class="item item--done item--sim"><span class="tag" style="background:var(--signal)">SIM</span>'
+      +'<div class="item-main"><p class="item-name">📝 '+sim.name+'</p>'
+      +'<p class="summary-line '+pctClass(pct)+'">✅ '+cor+'/'+tot+' ('+pct+'%) no geral</p>'
+      +'<button type="button" class="link-btn" data-act="editsim" data-id="'+sim.id+'">editar</button></div></div>';
+  }
+  let inner = '<p class="item-name">📝 '+sim.name+'</p>'
+    +'<label class="chk"><input type="checkbox" data-act="toggle" data-key="'+key+'" '+(open?'checked':'')+'> Concluí o simulado</label>';
+  if(open) inner += simuladoFormHTML(sim);
+  return '<div class="item item--sim"><span class="tag" style="background:var(--signal)">SIM</span><div class="item-main">'+inner+'</div></div>';
+}
+
+function wrapPending(html, dueISO){
+  return '<div class="pending-wrap"><span class="due-tag">pendente desde '+fmtBR(parseISO(dueISO))+'</span>'+html+'</div>';
+}
+
+/* ============================================================
+   8. RENDER — seções principais
+   ============================================================ */
+function renderCountdown(){
+  const today = startOfDay(new Date());
+  const diff = Math.round((EXAM_DATE - today)/86400000);
+  const el = document.getElementById('countdown-chip');
+  if(diff>0) el.textContent = '⏱ '+diff+' dias até a prova';
+  else if(diff===0) el.textContent = '🎯 é hoje — boa prova!';
+  else el.textContent = '✅ prova realizada';
+}
+
+function renderProgress(){
+  const p = computeProgress();
+  document.getElementById('progress-num').innerHTML = p.pct+'<span>%</span>';
+  document.getElementById('bar-fill').style.width = p.pct+'%';
+  document.getElementById('progress-sub').textContent = p.done+' de '+p.total+' etapas concluídas (estudo + 1ª rodada de questões por tópico, + simulados)';
+
+  const q = computeOverallQuestionStats();
+  const reviews = computeReviewsDoneCount();
+  const topicsStudied = TOPICS.filter(t=>state.topics[t.id].studied).length;
+  const statsHTML = [
+    ['Tópicos estudados', topicsStudied+' / '+TOPICS.length],
+    ['Questões respondidas', String(q.total)],
+    ['% de acerto geral', q.pct===null? '—' : q.pct+'%'],
+    ['Revisões concluídas', String(reviews)],
+  ].map(function(pair){
+    return '<div class="stat"><b class="mono">'+pair[1]+'</b><span>'+pair[0]+'</span></div>';
+  }).join('');
+  document.getElementById('stats-row').innerHTML = statsHTML;
+
+  const stats = computeAreaStats();
+  const areaHTML = Object.keys(AREAS).map(function(k){
+    const a = AREAS[k], s = stats[k];
+    const donePct = Math.round(s.topicsDone/s.topicsTotal*100);
+    const pct = s.total>0 ? toPct(s.correct,s.total) : null;
+    return '<div class="area-bar-row">'
+      +'<span class="area-bar-name"><span class="dot" style="background:'+a.hex+'"></span>'+a.name+'</span>'
+      +'<span class="area-bar-track"><span class="area-bar-fill" style="width:'+donePct+'%;background:'+a.hex+'"></span></span>'
+      +'<span class="area-bar-pct">'+donePct+'%</span>'
+      +'</div>';
+  }).join('');
+  document.getElementById('area-bars').innerHTML = areaHTML;
+}
+
+function renderPending(){
+  const pending = computePending();
+  const container = document.getElementById('pending-panel');
+  if(pending.length===0){
+    container.innerHTML = '<div class="pending-ok">✅ Nenhuma pendência — você está em dia com o cronograma!</div>';
+    return;
+  }
+  const shown = pending.slice(0,10);
+  const list = shown.map(function(p){
+    if(p.kind==='study') return wrapPending(studyCardHTML(TOPICS_MAP[p.id]), p.dueISO);
+    if(p.kind==='review') return wrapPending(reviewCardHTML(TOPICS_MAP[p.id], p.dueISO), p.dueISO);
+    if(p.kind==='simulado') return wrapPending(simuladoCardHTML(SIMULADOS_MAP[p.id]), p.dueISO);
+    return '';
+  }).join('');
+  const more = pending.length>10 ? '<p class="more-note">+ '+(pending.length-10)+' pendência(s) mais antiga(s) — resolva as acima primeiro.</p>' : '';
+  container.innerHTML = '<section class="panel"><h2 class="panel-title">⚠ Pendências <span class="mono">('+pending.length+')</span></h2>'
+    +'<div class="item-list">'+list+'</div>'+more+'</section>';
+}
+
+function renderWeekSection(){
+  const weekStart = addDays(START_DATE,(currentWeek-1)*7);
+  const dates = [0,1,2,3,4,5,6].map(function(i){ return addDays(weekStart,i); });
+  document.getElementById('week-label').textContent = 'Semana '+currentWeek+' de '+TOTAL_WEEKS+' · '+fmtBR(dates[0])+'–'+fmtBR(dates[6]);
+
+  const wStartISO = fmtISO(dates[0]), wEndISO = fmtISO(dates[6]);
+  const areaCount = {};
+  TOPICS.forEach(function(t){ if(t.assignedDate>=wStartISO && t.assignedDate<=wEndISO) areaCount[t.area]=(areaCount[t.area]||0)+1; });
+  const sortedAreas = Object.keys(areaCount).sort(function(a,b){ return areaCount[b]-areaCount[a]; });
+  const hasSim = SIMULADOS.some(function(s){ return s.dateISO>=wStartISO && s.dateISO<=wEndISO; });
+  let themeHTML;
+  if(currentWeek===TOTAL_WEEKS){
+    themeHTML = '<span class="theme-label">Reta final:</span> <span class="chip" style="border-color:var(--signal);color:var(--signal)">Revisão geral + dia da prova</span>';
+  } else if(sortedAreas.length){
+    themeHTML = '<span class="theme-label">Foco da semana:</span> '+sortedAreas.slice(0,2).map(function(k){
+      return '<span class="chip" style="border-color:'+AREAS[k].hex+';color:'+AREAS[k].hex+'">'+AREAS[k].name+'</span>';
+    }).join(' ') + (hasSim? ' <span class="chip" style="border-color:var(--signal);color:var(--signal)">+ simulado</span>':'');
+  } else {
+    themeHTML = '<span class="theme-label">Foco da semana:</span> <span class="chip" style="border-color:var(--signal);color:var(--signal)">'
+      +(hasSim? 'Simulado + revisões espaçadas' : 'Consolidação · revisões espaçadas')+'</span>';
+  }
+  document.getElementById('week-theme').innerHTML = themeHTML;
+
+  const todayISO = fmtISO(startOfDay(new Date()));
+  const examISO = fmtISO(EXAM_DATE);
+  const cards = dates.map(function(d,i){
+    const iso = fmtISO(d);
+    const isToday = iso===todayISO;
+    const isExam = iso===examISO;
+    const isRest = i===6 && !isExam;
+    let body = '';
+
+    TOPICS.forEach(function(t){ if(t.assignedDate===iso) body += studyCardHTML(t); });
+    TOPICS.forEach(function(t){ if(state.topics[t.id].nextReviewDate===iso) body += reviewCardHTML(t, iso); });
+    TOPICS.forEach(function(t){
+      state.topics[t.id].rounds.forEach(function(r){ if(r.date===iso && r.type==='review') body += reviewDoneHTML(t,r); });
+    });
+    const sim = SIMULADOS.find(function(s){ return s.dateISO===iso; });
+    if(sim) body += simuladoCardHTML(sim);
+
+    if(isExam) body += '<div class="item item--exam">🎯 Dia da prova — PSU-MG. Boa prova!</div>';
+    else if(isRest) body += '<div class="item item--rest">🌙 Descanso — sem pendências programadas.</div>';
+    if(!body) body = '<div class="item item--empty">Dia livre — aproveite para refazer questões das áreas com menor % de acerto.</div>';
+
+    return '<div class="day-card '+(isToday?'day-card--today':'')+' '+(isRest?'day-card--rest':'')+' '+(isExam?'day-card--exam':'')+'">'
+      +'<div class="day-card__date">'+WEEKDAY_LABELS[i]+' <span class="mono">'+fmtBR(d)+'</span>'+(isToday?' <span class="today-tag">hoje</span>':'')+'</div>'
+      +'<div class="day-card__body">'+body+'</div></div>';
+  }).join('');
+  document.getElementById('week-grid').innerHTML = cards;
+}
+
+function renderPerformance(){
+  const stats = computeAreaStats();
+  const keys = Object.keys(AREAS);
+  const maxQ = Math.max(1, ...keys.map(function(k){ return stats[k].total; }));
+  const barW=70, gap=34, baseY=168, chartH=210;
+  const totalW = 24 + keys.length*(barW+gap);
+  let bars = '';
+  keys.forEach(function(k,i){
+    const a = AREAS[k], s = stats[k];
+    const bh = s.total>0 ? Math.max(6,(s.total/maxQ)*118) : 3;
+    const x = 20 + i*(barW+gap);
+    const y = baseY - bh;
+    const pct = s.total>0 ? toPct(s.correct,s.total) : null;
+    const pctColor = pct===null ? 'var(--text-faint)' : pct>=85?'var(--good)':pct>=70?'var(--signal)':pct>=50?'var(--warn)':'var(--bad)';
+    bars += '<g>'
+      +'<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+bh+'" rx="6" fill="'+a.hex+'" opacity="0.88"/>'
+      +'<text x="'+(x+barW/2)+'" y="'+(baseY+20)+'" text-anchor="middle" class="chart-label">'+a.abbr+'</text>'
+      +'<text x="'+(x+barW/2)+'" y="'+(y-22)+'" text-anchor="middle" class="chart-num">'+s.total+'</text>'
+      +'<text x="'+(x+barW/2)+'" y="'+(y-6)+'" text-anchor="middle" class="chart-pct" fill="'+pctColor+'">'+(pct===null?'—':pct+'%')+'</text>'
+      +'</g>';
+  });
+  document.getElementById('perf-chart').innerHTML =
+    '<svg viewBox="0 0 '+totalW+' '+chartH+'" class="chart-svg">'+bars
+    +'<line x1="10" y1="'+baseY+'" x2="'+(totalW-10)+'" y2="'+baseY+'" stroke="var(--border)"/></svg>';
+
+  const rows = keys.map(function(k){
+    const a = AREAS[k], s = stats[k];
+    const pct = s.total>0 ? toPct(s.correct,s.total) : null;
+    const status = pct===null ? 'Sem dados ainda' : (pct>=70 ? 'Consistente' : 'Reforçar');
+    const statusClass = pct===null ? '' : (pct>=70 ? 'pct-good' : 'pct-bad');
+    return '<tr><td><span class="dot" style="background:'+a.hex+';display:inline-block;margin-right:6px;"></span>'+a.name+'</td>'
+      +'<td class="mono">'+s.topicsDone+'/'+s.topicsTotal+'</td>'
+      +'<td class="mono">'+s.total+'</td>'
+      +'<td class="mono '+(pct===null?'':pctClass(pct))+'">'+(pct===null?'—':pct+'%')+'</td>'
+      +'<td><span class="status '+statusClass+'">'+status+'</span></td></tr>';
+  }).join('');
+  document.getElementById('perf-table-body').innerHTML = rows;
+}
+
+function renderAll(){
+  renderCountdown();
+  renderProgress();
+  renderPending();
+  renderWeekSection();
+  renderPerformance();
+}
+
+/* ============================================================
+   9. VALIDAÇÃO E SALVAMENTO DE FORMULÁRIOS
+   ============================================================ */
+function handleSaveRound(el){
+  const id = el.dataset.id, dateISO = el.dataset.date, uid = el.dataset.uid;
+  const isReview = el.dataset.act==='saverev';
+  const totEl = document.getElementById('tot-'+uid), corEl = document.getElementById('cor-'+uid);
+  const errEl = document.getElementById('err-'+uid);
+  const total = parseInt(totEl.value,10), correct = parseInt(corEl.value,10);
+  if(!Number.isFinite(total) || total<=0 || !Number.isFinite(correct) || correct<0 || correct>total){
+    errEl.hidden = false;
+    errEl.textContent = 'Confira os números: o total deve ser maior que zero e os acertos não podem ultrapassá-lo.';
+    return;
+  }
+  saveRound(id, total, correct, isReview, isReview? dateISO : null);
+  openForms.delete((isReview?'r:':'q:')+id+(isReview?(':'+dateISO):''));
+  persistAndRefresh();
+}
+
+function handleSaveSimulado(el){
+  const id = el.dataset.id;
+  const errEl = document.getElementById('simerr-'+id);
+  const perArea = {};
+  let anyFilled = false, invalid = false;
+  Object.keys(AREAS).forEach(function(k){
+    const totEl = document.getElementById('simtot-'+k+'-'+id);
+    const corEl = document.getElementById('simcor-'+k+'-'+id);
+    const totRaw = totEl.value.trim(), corRaw = corEl.value.trim();
+    if(totRaw==='' && corRaw==='') { perArea[k]={total:0,correct:0}; return; }
+    const total = parseInt(totRaw,10), correct = parseInt(corRaw,10);
+    if(!Number.isFinite(total) || total<0 || !Number.isFinite(correct) || correct<0 || correct>total){ invalid = true; return; }
+    if(total>0) anyFilled = true;
+    perArea[k] = {total, correct};
+  });
+  if(invalid){ errEl.hidden=false; errEl.textContent='Confira os números de cada área: acertos não pode ultrapassar o total.'; return; }
+  if(!anyFilled){ errEl.hidden=false; errEl.textContent='Preencha ao menos uma grande área com o total de questões do simulado.'; return; }
+  errEl.hidden = true;
+  saveSimulado(id, perArea);
+}
+
+/* ============================================================
+   10. EXPORTAR / IMPORTAR / RESETAR
+   ============================================================ */
+function doExport(){
+  const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hiit-neuro-backup-'+fmtISO(new Date())+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function doImportFile(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(){
+    try{
+      const parsed = JSON.parse(reader.result);
+      state = parsed && parsed.topics ? parsed : {topics:{}, simulados:{}};
+      ensureDefaults();
+      persistAndRefresh();
+    }catch(err){
+      alert('Não foi possível ler este arquivo de backup. Verifique se é um .json exportado por este guia.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function doReset(){
+  if(!confirm('Isso vai apagar todo o seu progresso salvo neste guia. Deseja continuar?')) return;
+  state = {topics:{}, simulados:{}};
+  ensureDefaults();
+  persistAndRefresh();
+}
+
+/* ============================================================
+   11. EVENTOS
+   ============================================================ */
+function wireEvents(){
+  document.body.addEventListener('change', function(e){
+    const el = e.target;
+    if(el.dataset && el.dataset.act==='study'){
+      toggleStudied(el.dataset.id, el.checked);
+    } else if(el.dataset && el.dataset.act==='toggle'){
+      const key = el.dataset.key;
+      if(el.checked) openForms.add(key); else openForms.delete(key);
+      renderPending(); renderWeekSection();
+    }
+  });
+
+  document.body.addEventListener('click', function(e){
+    const el = e.target.closest('[data-act]');
+    if(!el) return;
+    const act = el.dataset.act;
+    if(act==='save' || act==='saverev') handleSaveRound(el);
+    else if(act==='savesim') handleSaveSimulado(el);
+    else if(act==='editfirst') editInitial(el.dataset.id);
+    else if(act==='editreview') editReview(el.dataset.id, el.dataset.date);
+    else if(act==='editsim') editSimulado(el.dataset.id);
+    else if(act==='prevweek'){ currentWeek = Math.max(1,currentWeek-1); renderWeekSection(); }
+    else if(act==='nextweek'){ currentWeek = Math.min(TOTAL_WEEKS,currentWeek+1); renderWeekSection(); }
+    else if(act==='gotoday'){ currentWeek = computeCurrentWeekIndex(); renderWeekSection(); }
+    else if(act==='export') doExport();
+    else if(act==='import') document.getElementById('import-input').click();
+    else if(act==='resetall') doReset();
+  });
+
+  document.getElementById('import-input').addEventListener('change', doImportFile);
+}
+
+/* ============================================================
+   12. INIT
+   ============================================================ */
+async function init(){
+  buildSchedule();
+  await loadState();
+  currentWeek = computeCurrentWeekIndex();
+  wireEvents();
+  renderAll();
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>

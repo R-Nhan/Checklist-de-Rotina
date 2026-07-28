@@ -2,549 +2,214 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Painel de Treino — 12 Semanas</title>
-<meta name="theme-color" content="#10151C">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Treino 12S">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD3UlEQVR4nO3dTW7bMBRF4euiC8gkswDZTxfVQRfV/XQnHQgIXNnX1Q/J9x51vqGRgaB3QopBIN/e3j8EPPMt+gKQF3HAIg5YxAGLOGARByzigEUcsIgDFnHAIg5YxAGLOGARByzigEUcsIgDFnHAIg5YxAGLOGARByzigEUcsIgDFnHAIg5YxAGLOGARByzigEUcsIgDFnHAIg5YxAGLOGARByzigEUcsIgDFnHAIg5YxAHre/QF4B+fv3+uPvnz41fIlUi68a0JSTxmcS8kEbaVFF6XseUHeiCOeBsHP74P4gi2a+SD+yAOWMQR6cBKMHLxIA5YxAGLOMKEnE53IY4Y+csQcYQoUYaIY7yTZYz8OzpxwCKOoQotGyKOkWqVIeIYplwZIo4xKpYh4higysH1EXFkF/hvgsTRV9ENZUEcHZUuQ8TRT/UyRBydTFCGiKOHuseTFeJIJ8myIeJobo4NZUEcLc1UhoijocnKEHG0Ml8ZIo4mpjmerBBHvJzLhojjvCk3lAVxnDJxGSKOM+YuQ8Rx2PRliDiOmfV4skIcAUosGyKOA66woSyIY5/rlCHi2OVSZSj8JbWp3sn62tXKUGAc7l4vn2e7lRc5nqzEbCs538naT7bWNwqII+07WZ0LbiiL0XFkfidrj2uoW4byn1Zi+7hyGRocx7F7HdXHxctQ/pVjMb6PDDtauBpxqNq0Jlg2VCgODeyDDWVRKQ4N6YMyvhSLQ537oIx7Q+Node869UEZK/VWjkXzPmo98I4xOo6Gv16pxjnfsqGQlSNhH2woT8VsK6n6oAwn7JkjSR+U8ULkA2l4H5TxWvBpJbCPVM+zOcUfZcPXj2OmXzaUIQ5F9MGGskWKODS2D8rYKEscGtUHZWyXKA7174MydskVh3r2wfFkr3RxKOv55WrLhnLGoQ59sKEccHt7/4i+BivJRnDNMpR25VhkmEqGa4iSOg5Fz+bKZSh/HLr8hAIViENBfRBljTg0fFSUoUJxaODAKGNRKQ4NGRtlfCkWhzoPjzLu1YtDjHCUknGoTx80t1I1DrWeJWU8KhyH2k2UMp6qHYdazJUynPJx6Nx0KeOFGeIQM+5jkjh0qA+Sem2eOLRz2JTxX1PFoc0jp4wtZotDGwZPGRul/h/Skwp9mUtOM8eBkybcVtAKccAiDljEAYs4YBEHLOKARRywiAMWccAiDljEAYs4YBEHLOKARRywiAMWccAiDljEAYs4YBEHLOKARRywiAMWccAiDljEAYs4YBEHLOKARRywiAMWccAiDljEAYs4YBEHLOKARRywiAMWccAiDljEAesv4p4tJvBNQMUAAAAASUVORK5CYII=">
-<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAm0lEQVR4nO2VzQ2AIAxGwTiAF28m7MNQHByKfdzEGyGl9Ecg0ch3pu+V0gS77YcZmWUofQqm4EUCF4OLYZQgoVFHq6DWeB8BoF/+7Cxg6U2CvP0a/bmAHX3KStejrUlGn4LcIK8vO1XRcYHcx9JxgaRMfswSXybYE+HagFAjyinytVEIJOJWQclS0XkBIGrphn7kLvnIjzYF/xbcUPU1VjDUqwIAAAAASUVORK5CYII=">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NÚCLEO — Segundo Cérebro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#10151C; --surface:#19212D; --surface-2:#212B3A; --border:#2A3547;
-    --text:#F4F2EA; --text-muted:#8B93A7; --text-faint:#586178;
-    --z1:#4C8CFF; --z1-on:#0A1220;
-    --z2:#2FCB9A; --z2-on:#07231A;
-    --z3:#F0B429; --z3-on:#241900;
-    --z4:#EF5B45; --z4-on:#210A06;
-    --font-display:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-    --font-head:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-    --font-body:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-    --font-mono:ui-monospace,'SF Mono','Segoe UI Mono','Roboto Mono',Consolas,monospace;
+    --void:#0A0C10;
+    --panel:#12151C;
+    --panel-2:#171B24;
+    --line:#242938;
+    --ink:#F2F1EA;
+    --ink-dim:#8B90A0;
+    --ink-faint:#565C6E;
+    --study:#22D3EE;
+    --study-dim:rgba(34,211,238,.10);
+    --train-1:#4C8CFF;
+    --train-2:#2FCB9A;
+    --train-3:#F0B429;
+    --train-4:#EF5B45;
+    --senna-yellow:#FFD400;
+    --senna-green:#009C3B;
+    --radius:16px;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
   }
   *{box-sizing:border-box;}
-  body{background:var(--bg);color:var(--text);font-family:var(--font-body);margin:0;padding:0 0 70px;-webkit-font-smoothing:antialiased;}
-  .wrap{max-width:720px;margin:0 auto;padding:28px 16px 0;}
-  a{color:inherit;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 12% -10%, rgba(34,211,238,.07), transparent),
+      radial-gradient(ellipse 700px 460px at 105% 10%, rgba(47,203,154,.06), transparent),
+      var(--void);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  :focus-visible{outline:2px solid var(--study); outline-offset:3px;}
+  .shell{max-width:640px;margin:0 auto;padding:52px 20px 60px;}
 
   /* HERO */
-  .hero{text-align:center;padding:4px 0 6px;}
-  .hero .eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);}
-  .hero h1{font-family:var(--font-head);font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:21px;margin:8px 0 22px;}
-  .hero .big-pct{font-family:var(--font-display);font-weight:800;font-size:88px;line-height:.85;letter-spacing:-.02em;color:var(--text);}
-  .hero .big-pct span{font-size:40px;color:var(--text-muted);}
-  .hero .stats-line{font-family:var(--font-mono);color:var(--text-muted);font-size:12.5px;margin-top:10px;}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);text-align:center;margin:0 0 14px;}
+  .wordmark{font-family:var(--font-display);font-weight:700;font-size:clamp(2.8rem,13vw,4.6rem);letter-spacing:-.03em;text-align:center;margin:0;color:var(--ink);text-shadow:0 0 34px rgba(34,211,238,.18);}
+  .tagline{font-family:var(--font-body);font-size:15px;color:var(--ink-dim);text-align:center;margin:12px 0 0;}
 
-  /* ZONE BAR (signature element) */
-  .zonebar{display:flex;gap:4px;margin:26px 0 4px;}
-  .zonebar button{flex:1;height:38px;padding:0;border-radius:5px;background:var(--surface-2);position:relative;overflow:hidden;cursor:pointer;border:1px solid var(--border);}
-  .zonebar button .fill{position:absolute;bottom:0;left:0;right:0;height:0%;transition:height .25s ease;opacity:.9;}
-  .zonebar button .num{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);}
-  .zonebar button.z1 .fill{background:var(--z1);} .zonebar button.z2 .fill{background:var(--z2);}
-  .zonebar button.z3 .fill{background:var(--z3);} .zonebar button.z4 .fill{background:var(--z4);}
-  .zonebar-caption{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9.5px;color:var(--text-faint);margin-bottom:22px;letter-spacing:.05em;}
+  .signal-wrap{width:100%;height:66px;margin:30px 0 6px;overflow:hidden;}
+  .signal-svg{width:100%;height:100%;display:block;}
+  .signal-path{fill:none;stroke:var(--study);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1s ease-out forwards;
+    filter:drop-shadow(0 0 6px rgba(34,211,238,.5));}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .bar{transform-origin:bottom;transform:scaleY(0);animation:rise .5s cubic-bezier(.16,1,.3,1) forwards;}
+  @keyframes rise{to{transform:scaleY(1);}}
+  @media (prefers-reduced-motion:reduce){
+    .signal-path{animation:none;stroke-dashoffset:0;}
+    .bar{animation:none;transform:scaleY(1);}
+  }
 
-  /* CARDS shared */
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:14px;}
-  details.card>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
-  details.card>summary::-webkit-details-marker{display:none;}
-  .chev{font-family:var(--font-mono);color:var(--text-muted);transition:transform .2s;flex:0 0 auto;}
-  details[open]>summary .chev{transform:rotate(180deg);}
+  /* QUOTE CARD */
+  .quote-card{position:relative;display:flex;gap:16px;align-items:flex-start;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin:10px 0 30px;}
+  .quote-badge{flex:none;width:56px;height:56px;}
+  .quote-card blockquote{margin:0;}
+  .quote-card p{font-family:var(--font-display);font-size:16.5px;line-height:1.42;color:var(--ink);margin:0 0 8px;}
+  .quote-card cite{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:var(--ink-faint);
+    text-transform:uppercase;font-style:normal;}
 
-  /* LEGEND / INFO */
-  .legend-body{padding:0 16px 16px;font-size:13.5px;line-height:1.55;color:var(--text);border-top:1px solid var(--border);padding-top:14px;margin-top:2px;}
-  .legend-body p{margin:0 0 10px;color:var(--text-muted);}
-  .legend-body ul{margin:0 0 14px;padding-left:0;list-style:none;}
-  .legend-body li{margin-bottom:10px;padding-left:18px;position:relative;}
-  .legend-body li b{color:var(--text);}
-  .dot{position:absolute;left:0;top:6px;width:9px;height:9px;border-radius:50%;}
-  .dot.z1{background:var(--z1);} .dot.z2{background:var(--z2);} .dot.z3{background:var(--z3);} .dot.z4{background:var(--z4);}
-  .phase-legend{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px;}
-  .phase-chip{font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;padding:4px 9px;border-radius:20px;text-transform:uppercase;}
-  .phase-chip.z1{background:var(--z1);color:var(--z1-on);} .phase-chip.z2{background:var(--z2);color:var(--z2-on);}
-  .phase-chip.z3{background:var(--z3);color:var(--z3-on);} .phase-chip.z4{background:var(--z4);color:var(--z4-on);}
-  .note{font-size:12px;color:var(--text-faint);border-top:1px solid var(--border);padding-top:12px;margin-top:4px;}
+  /* ROUTES */
+  .routes{display:flex;flex-direction:column;gap:14px;margin-bottom:34px;}
+  .route-card{display:flex;align-items:center;gap:16px;background:var(--panel);
+    border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
+    text-decoration:none;transition:border-color .18s,transform .18s,background .18s;}
+  .route-card:hover, .route-card:focus-visible{transform:translateY(-2px);}
+  .route-study:hover{border-color:var(--study);background:var(--study-dim);}
+  .route-train:hover{border-color:var(--train-2);background:rgba(47,203,154,.08);}
+  .route-icon{flex:none;width:52px;height:52px;}
+  .route-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .route-label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);}
+  .route-title{font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--ink);}
+  .route-desc{font-family:var(--font-body);font-size:12.5px;color:var(--ink-dim);}
+  .route-arrow{flex:none;font-family:var(--font-mono);font-size:18px;color:var(--ink-faint);
+    transition:transform .18s,color .18s;}
+  .route-card:hover .route-arrow{transform:translateX(3px);}
+  .route-study:hover .route-arrow{color:var(--study);}
+  .route-train:hover .route-arrow{color:var(--train-2);}
 
-  /* CONTROLS */
-  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;font-size:13px;}
-  .controls label{color:var(--text-muted);font-family:var(--font-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;}
-  .controls input[type=date]{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 9px;font-family:var(--font-mono);font-size:13px;}
-  .btn{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 12px;cursor:pointer;}
-  .btn:hover{border-color:var(--text-faint);}
-  .btn.danger{color:var(--z4);}
-  #storageStatus{font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);margin-left:auto;}
-
-  /* WEEK CARD */
-  .week-card>summary .title-block{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;}
-  .week-card>summary .row1{display:flex;align-items:center;gap:9px;}
-  .week-title{font-family:var(--font-head);font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:14.5px;white-space:nowrap;}
-  .phase-tag{font-family:var(--font-mono);font-size:9.5px;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;}
-  .week-date{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);margin-left:auto;white-space:nowrap;}
-  .mini-bar{height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden;}
-  .mini-bar .fill{height:100%;width:0%;transition:width .25s ease;}
-  .week-count{font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);}
-
-  .zone-1{--zone-color:var(--z1);--zone-on:var(--z1-on);} .zone-2{--zone-color:var(--z2);--zone-on:var(--z2-on);}
-  .zone-3{--zone-color:var(--z3);--zone-on:var(--z3-on);} .zone-4{--zone-color:var(--z4);--zone-on:var(--z4-on);}
-  .week-card{border-left:4px solid var(--zone-color);}
-  .week-card .phase-tag{background:var(--zone-color);color:var(--zone-on);}
-  .week-card .mini-bar .fill{background:var(--zone-color);}
-
-  .week-body{padding:2px 16px 14px;border-top:1px solid var(--border);}
-  .day{padding:11px 0;border-top:1px solid var(--border);}
-  .day:first-child{border-top:none;}
-  .day-head{display:flex;align-items:baseline;gap:8px;margin-bottom:7px;}
-  .dname{font-family:var(--font-head);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;}
-  .dfocus{font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);}
-  .dcount{font-family:var(--font-mono);font-size:10.5px;color:var(--zone-color);margin-left:auto;}
-  .day-toggle{font-family:var(--font-mono);font-size:9.5px;text-transform:uppercase;color:var(--text-faint);background:none;border:1px solid var(--border);border-radius:20px;padding:2px 8px;cursor:pointer;}
-  .day-toggle:hover{color:var(--text-muted);border-color:var(--text-faint);}
-
-  .task{display:flex;align-items:center;gap:10px;padding:6px 2px;border-radius:8px;}
-  .task input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:0 0 22px;border:2px solid var(--border);border-radius:6px;background:var(--surface-2);cursor:pointer;position:relative;transition:.15s;}
-  .task input[type=checkbox]:checked{background:var(--zone-color);border-color:var(--zone-color);}
-  .task input[type=checkbox]:checked::after{content:'';position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid var(--zone-on);border-width:0 2px 2px 0;transform:rotate(45deg);}
-  .task label{font-size:14px;cursor:pointer;flex:1;}
-  .task.done label{color:var(--text-faint);text-decoration:line-through;}
-
-  footer{max-width:720px;margin:8px auto 0;padding:0 16px;font-size:11.5px;color:var(--text-faint);line-height:1.5;}
+  /* FOOTER */
+  .foot{text-align:center;}
+  .foot p{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:var(--ink-faint);
+    text-transform:uppercase;margin:0;}
+  .foot-accent{color:var(--senna-yellow);}
 
   @media (max-width:420px){
-    .hero .big-pct{font-size:68px;}
-    .week-date{display:none;}
+    .quote-card{flex-direction:column;}
+    .route-desc{display:none;}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="shell">
 
-  <div class="hero">
-    <div class="eyebrow">Emagrecimento · Condicionamento · VO2máx</div>
-    <h1>Painel de Treino — 12 Semanas</h1>
-    <div class="big-pct" id="heroPct">0<span>%</span></div>
-    <div class="stats-line" id="heroStats">carregando…</div>
-  </div>
+  <header class="hero">
+    <p class="eyebrow">Segundo cérebro</p>
+    <h1 class="wordmark">NÚCLEO</h1>
+    <p class="tagline">Mente afiada. Corpo forte. Sem meio-termo.</p>
 
-  <div class="zonebar" id="zonebar"></div>
-  <div class="zonebar-caption"><span>SEMANA 1</span><span>SEMANA 12</span></div>
-
-  <details class="card" open>
-    <summary><span class="week-title">Como funciona esse plano</span><span class="chev">⌄</span></summary>
-    <div class="legend-body">
-      <div class="phase-legend">
-        <span class="phase-chip z1">Fase 1 · Adaptação</span>
-        <span class="phase-chip z2">Fase 2 · Base + HIIT 1x</span>
-        <span class="phase-chip z3">Fase 3 · Intensificação</span>
-        <span class="phase-chip z4">Fase 4 · Pico</span>
-      </div>
-      <ul>
-        <li><span class="dot z2"></span><b>Pular corda</b> — terça, quinta e sábado. São os dias sem perna no dia seguinte (ou logo após ela ter tido folga), então panturrilha e joelhos chegam descansados para o impacto.</li>
-        <li><span class="dot z3"></span><b>HIIT</b> — nenhum nas semanas 1–2 (primeiro constrói-se base aeróbica). 1x/semana (sábado) da semana 3 à 6. 2x/semana (quarta e sábado) da semana 7 em diante. Sempre em dias com pelo menos 2–3 dias de distância do treino pesado de perna.</li>
-        <li><span class="dot z1"></span><b>Cardio 40 vs 60 min</b> — 40 min nos dias de treino de força (perna, peito, costas, ombro), para não competir demais com a recuperação. 60 min nos dias de descanso de força (terça, sábado, domingo), aproveitando a maior capacidade de recuperação para gerar mais gasto calórico.</li>
-        <li><span class="dot z4"></span><b>Teste de Cooper</b> — corrida de 12 min na semana 1 (linha de base) e repetida na semana 12, para medir de forma objetiva a evolução do VO2máx.</li>
-      </ul>
-      <p><b>Outras recomendações:</b> durma 7–9h, priorize proteína e um déficit calórico moderado (evite cortes agressivos, que derrubam performance e recuperação), hidrate-se bem, e sempre aqueça 5 min antes de pular corda ou HIIT. Se sentir dor articular ao pular corda, troque por um dia extra de bike ou escada. Treino de força aqui é o que você já vem fazendo — este painel cuida do cardio, corda e HIIT ao redor dele.</p>
-      <div class="note">Este plano é uma sugestão geral de organização de treino, não uma prescrição médica. Se tiver alguma condição de saúde, consulte um médico ou profissional de educação física antes de iniciar.</div>
+    <div class="signal-wrap" aria-hidden="true">
+      <svg class="signal-svg" viewBox="0 0 1220 90" preserveAspectRatio="none">
+        <line x1="0" y1="78" x2="1204" y2="78" stroke="var(--line)" stroke-width="1"/>
+        <path class="signal-path" d="M0,78 L240,78 L256,78 L268,40 L280,78 L292,20 L304,78 L520,78 L536,78 L548,50 L560,78 L572,30 L584,78 L640,78"/>
+        <rect class="bar" x="640" y="68" width="36" height="10" rx="3" fill="var(--train-1)" style="animation-delay:0.9s"/>
+        <rect class="bar" x="688" y="62" width="36" height="16" rx="3" fill="var(--train-2)" style="animation-delay:0.95s"/>
+        <rect class="bar" x="736" y="64" width="36" height="14" rx="3" fill="var(--train-3)" style="animation-delay:1.0s"/>
+        <rect class="bar" x="784" y="56" width="36" height="22" rx="3" fill="var(--train-4)" style="animation-delay:1.05s"/>
+        <rect class="bar" x="832" y="58" width="36" height="20" rx="3" fill="var(--train-1)" style="animation-delay:1.1s"/>
+        <rect class="bar" x="880" y="48" width="36" height="30" rx="3" fill="var(--train-2)" style="animation-delay:1.15s"/>
+        <rect class="bar" x="928" y="52" width="36" height="26" rx="3" fill="var(--train-3)" style="animation-delay:1.2s"/>
+        <rect class="bar" x="976" y="40" width="36" height="38" rx="3" fill="var(--train-4)" style="animation-delay:1.25s"/>
+        <rect class="bar" x="1024" y="44" width="36" height="34" rx="3" fill="var(--train-1)" style="animation-delay:1.3s"/>
+        <rect class="bar" x="1072" y="30" width="36" height="48" rx="3" fill="var(--train-2)" style="animation-delay:1.35s"/>
+        <rect class="bar" x="1120" y="36" width="36" height="42" rx="3" fill="var(--train-3)" style="animation-delay:1.4s"/>
+        <rect class="bar" x="1168" y="20" width="36" height="58" rx="3" fill="var(--train-4)" style="animation-delay:1.45s"/>
+      </svg>
     </div>
-  </details>
+  </header>
 
-  <div class="card controls">
-    <label for="startDate">Início (segunda da semana 1)</label>
-    <input type="date" id="startDate">
-    <button class="btn" id="applyDate">Aplicar</button>
-    <span id="storageStatus"></span>
-  </div>
+  <section class="quote-card">
+    <svg class="quote-badge" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="var(--panel-2)"/>
+      <clipPath id="sennaClip"><circle cx="32" cy="32" r="30"/></clipPath>
+      <g clip-path="url(#sennaClip)">
+        <rect x="-10" y="26" width="90" height="10" fill="var(--senna-yellow)" transform="rotate(-18 32 32)"/>
+        <rect x="-10" y="40" width="90" height="7" fill="var(--senna-green)" transform="rotate(-18 32 32)"/>
+      </g>
+      <circle cx="20" cy="13" r="2.3" fill="var(--ink)"/>
+      <circle cx="32" cy="9" r="2.3" fill="var(--ink)"/>
+      <circle cx="44" cy="13" r="2.3" fill="var(--ink)"/>
+      <g transform="translate(41,41)">
+        <rect x="0" y="0" width="6" height="6" fill="var(--ink)"/>
+        <rect x="6" y="6" width="6" height="6" fill="var(--ink)"/>
+        <rect x="6" y="0" width="6" height="6" fill="var(--void)"/>
+        <rect x="0" y="6" width="6" height="6" fill="var(--void)"/>
+      </g>
+      <circle cx="32" cy="32" r="30" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+    </svg>
+    <blockquote>
+      <p>"Quando penso que cheguei ao meu limite, descubro que tenho forças para ir além."</p>
+      <cite>— Ayrton Senna, tricampeão mundial de F1</cite>
+    </blockquote>
+  </section>
 
-  <div id="weeks"></div>
+  <nav class="routes">
+    <a class="route-card route-study" href="estudos.html">
+      <svg class="route-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M20,14 C11,14 6,22 9,29 C4,33 4,42 11,46 C11,53 19,58 27,54 C31,58 39,58 43,53 C51,55 59,48 56,40 C60,34 58,25 51,21 C51,13 43,9 35,12 C29,6 21,7 20,14 Z" stroke="var(--study)" stroke-width="2" stroke-linejoin="round"/>
+        <g stroke="var(--study)" stroke-width="1.4" opacity=".65">
+          <line x1="20" y1="24" x2="30" y2="20"/>
+          <line x1="30" y1="20" x2="41" y2="25"/>
+          <line x1="20" y1="24" x2="22" y2="36"/>
+          <line x1="22" y1="36" x2="34" y2="40"/>
+          <line x1="34" y1="40" x2="45" y2="34"/>
+          <line x1="41" y1="25" x2="45" y2="34"/>
+          <line x1="22" y1="36" x2="30" y2="48"/>
+        </g>
+        <g fill="var(--study)">
+          <circle cx="20" cy="24" r="2.6"/>
+          <circle cx="30" cy="20" r="2.2"/>
+          <circle cx="41" cy="25" r="2.4"/>
+          <circle cx="22" cy="36" r="2.6"/>
+          <circle cx="34" cy="40" r="2.2"/>
+          <circle cx="45" cy="34" r="2.4"/>
+          <circle cx="30" cy="48" r="2.2"/>
+        </g>
+      </svg>
+      <span class="route-text">
+        <span class="route-label">Estudos</span>
+        <span class="route-title">Intensivo PSU-MG</span>
+        <span class="route-desc">Cronograma, revisão espaçada e desempenho por área.</span>
+      </span>
+      <span class="route-arrow">→</span>
+    </a>
 
-  <div class="card controls">
-    <button class="btn" id="exportBtn">Exportar backup</button>
-    <button class="btn" id="importBtn">Importar backup</button>
-    <input type="file" id="importFile" accept="application/json" style="display:none">
-    <button class="btn danger" id="resetBtn">Reiniciar progresso</button>
-  </div>
+    <a class="route-card route-train" href="treino.html">
+      <svg class="route-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="4" y="22" width="9" height="20" rx="3" fill="var(--train-1)"/>
+        <rect x="13" y="26" width="6" height="12" rx="2" fill="var(--train-1)" opacity=".7"/>
+        <rect x="19" y="29" width="26" height="6" rx="3" fill="var(--ink-dim)"/>
+        <rect x="45" y="26" width="6" height="12" rx="2" fill="var(--train-1)" opacity=".7"/>
+        <rect x="51" y="22" width="9" height="20" rx="3" fill="var(--train-1)"/>
+        <polyline points="17,32 24,32 27,20 31,44 34,32 47,32" fill="none" stroke="var(--train-3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="route-text">
+        <span class="route-label">Treino</span>
+        <span class="route-title">Painel 12 Semanas</span>
+        <span class="route-desc">Corda, HIIT e cardio organizados por zona.</span>
+      </span>
+      <span class="route-arrow">→</span>
+    </a>
+  </nav>
 
-  <footer>Seu progresso é salvo neste navegador, neste aparelho — se limpar os dados do navegador ele some. De vez em quando toque em "Exportar backup" para guardar uma cópia; "Importar backup" restaura a partir dela.</footer>
+  <footer class="foot">
+    <p>Dois painéis, um só objetivo — <span class="foot-accent">vencer é hábito.</span></p>
+  </footer>
+
 </div>
-
-<script>
-(function(){
-  "use strict";
-
-  var DAY_DEFS = [
-    {key:'seg', label:'Segunda', focus:'Pernas'},
-    {key:'ter', label:'Terça',   focus:'Descanso de força'},
-    {key:'qua', label:'Quarta',  focus:'Peito'},
-    {key:'qui', label:'Quinta',  focus:'Costas'},
-    {key:'sex', label:'Sexta',   focus:'Ombros'},
-    {key:'sab', label:'Sábado',  focus:'Descanso de força'},
-    {key:'dom', label:'Domingo', focus:'Descanso total'}
-  ];
-
-  function phaseForWeek(w){
-    if (w <= 2)  return {zone:1, name:'Adaptação',        hiit:0};
-    if (w <= 6)  return {zone:2, name:'Base + HIIT 1x',   hiit:1};
-    if (w <= 11) return {zone:3, name:'Intensificação',   hiit:2};
-    return       {zone:4, name:'Pico & Reavaliação',      hiit:2};
-  }
-
-  function buildTasksForDay(dayKey, week, phase){
-    var t = [];
-    switch(dayKey){
-      case 'seg':
-        t.push({id:'strength', label:'Treino de força — Pernas'});
-        t.push({id:'cardio', label:'Cardio contínuo — 40 min'});
-        break;
-      case 'ter':
-        t.push({id:'cardio', label:'Cardio contínuo — 60 min'});
-        t.push({id:'jump', label:'Pular corda'});
-        break;
-      case 'qua':
-        t.push({id:'strength', label:'Treino de força — Peito'});
-        t.push({id:'cardio', label:'Cardio contínuo — 40 min'});
-        if (phase.hiit >= 2) t.push({id:'hiit', label:'HIIT — 15–20 min'});
-        break;
-      case 'qui':
-        t.push({id:'strength', label:'Treino de força — Costas'});
-        t.push({id:'cardio', label:'Cardio contínuo — 40 min'});
-        t.push({id:'jump', label:'Pular corda'});
-        break;
-      case 'sex':
-        t.push({id:'strength', label:'Treino de força — Ombros'});
-        t.push({id:'cardio', label:'Cardio contínuo — 40 min'});
-        break;
-      case 'sab':
-        t.push({id:'cardio', label:'Cardio contínuo — 60 min'});
-        t.push({id:'jump', label:'Pular corda'});
-        if (phase.hiit >= 1) t.push({id:'hiit', label:'HIIT — 15–20 min'});
-        break;
-      case 'dom':
-        t.push({id:'cardio', label:'Cardio contínuo — 60 min (ritmo leve)'});
-        if (week === 1)  t.push({id:'test', label:'Teste de Cooper (12 min) — linha de base do VO2máx'});
-        if (week === 12) t.push({id:'test', label:'Reteste de Cooper (12 min) — meça sua evolução'});
-        break;
-    }
-    return t;
-  }
-
-  // Build full data model
-  var WEEKS = [];
-  var ALL_TASK_IDS = [];
-  for (var w = 1; w <= 12; w++){
-    var phase = phaseForWeek(w);
-    var days = DAY_DEFS.map(function(d){
-      var tasks = buildTasksForDay(d.key, w, phase).map(function(t){
-        var taskId = 'w' + w + '-' + d.key + '-' + t.id;
-        ALL_TASK_IDS.push(taskId);
-        return {id:t.id, label:t.label, taskId:taskId};
-      });
-      return {key:d.key, label:d.label, focus:d.focus, tasks:tasks};
-    });
-    WEEKS.push({number:w, phase:phase, days:days});
-  }
-  var TOTAL_TASKS = ALL_TASK_IDS.length;
-
-  // ---------- State / storage (browser localStorage — works fully offline) ----------
-  var STORAGE_KEY = 'gymTracker12wk';
-  var state = {startDate:null, checked:{}};
-  var storageAvailable = false;
-  try {
-    var testKey = '__gymTrackerTest__';
-    window.localStorage.setItem(testKey, '1');
-    window.localStorage.removeItem(testKey);
-    storageAvailable = true;
-  } catch(e){ storageAvailable = false; }
-
-  function loadState(){
-    if (!storageAvailable) return Promise.resolve(state);
-    try {
-      var raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw){
-        var parsed = JSON.parse(raw);
-        state = {startDate: parsed.startDate || null, checked: parsed.checked || {}};
-      }
-    } catch(e){ /* keep default state */ }
-    return Promise.resolve(state);
-  }
-
-  function saveState(){
-    if (!storageAvailable){
-      setStorageStatus('Este navegador não permite salvar dados — seu progresso não vai persistir.');
-      return;
-    }
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      setStorageStatus('Salvo neste navegador');
-    } catch(e){
-      setStorageStatus('Falha ao salvar — considere exportar um backup');
-    }
-  }
-
-  function setStorageStatus(msg){
-    var el = document.getElementById('storageStatus');
-    if (el) el.textContent = msg;
-  }
-
-  // ---------- Manual backup (export / import) ----------
-  function exportBackup(){
-    var blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    var today = new Date().toISOString().slice(0,10);
-    a.href = url;
-    a.download = 'treino-backup-' + today + '.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }
-
-  function importBackupFile(file){
-    var reader = new FileReader();
-    reader.onload = function(){
-      try {
-        var parsed = JSON.parse(reader.result);
-        state = {startDate: parsed.startDate || null, checked: parsed.checked || {}};
-        saveState();
-        applyCheckedStateToDOM();
-        recomputeAll();
-        if (state.startDate) document.getElementById('startDate').value = state.startDate;
-        refreshAllDateLabels();
-        setStorageStatus('Backup importado');
-      } catch(e){
-        alert('Não foi possível ler esse arquivo de backup.');
-      }
-    };
-    reader.readAsText(file);
-  }
-
-  // ---------- Date helpers ----------
-  function addDays(date, days){ var d = new Date(date); d.setDate(d.getDate()+days); return d; }
-  function fmtDate(d){ return d.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}); }
-  function weekRangeLabel(weekNum){
-    if (!state.startDate) return '';
-    var start = new Date(state.startDate + 'T00:00:00');
-    var wStart = addDays(start, (weekNum-1)*7);
-    var wEnd = addDays(wStart, 6);
-    return fmtDate(wStart) + ' – ' + fmtDate(wEnd);
-  }
-  function currentWeekIndex(){
-    if (!state.startDate) return 1;
-    var start = new Date(state.startDate + 'T00:00:00');
-    var today = new Date(); today.setHours(0,0,0,0);
-    var diffDays = Math.floor((today - start) / 86400000);
-    var idx = Math.floor(diffDays/7) + 1;
-    if (idx < 1) idx = 1;
-    if (idx > 12) idx = 12;
-    return idx;
-  }
-
-  // ---------- Rendering ----------
-  function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
-
-  function renderZonebar(){
-    var el = document.getElementById('zonebar');
-    var html = '';
-    WEEKS.forEach(function(wk){
-      html += '<button class="z'+wk.phase.zone+'" data-jump="'+wk.number+'" id="zoneseg-'+wk.number+'" title="Semana '+wk.number+' · '+wk.phase.name+'">'+
-                '<span class="fill" id="zonefill-'+wk.number+'"></span>'+
-                '<span class="num">'+wk.number+'</span>'+
-              '</button>';
-    });
-    el.innerHTML = html;
-  }
-
-  function renderWeeks(){
-    var el = document.getElementById('weeks');
-    var openIdx = currentWeekIndex();
-    var html = '';
-    WEEKS.forEach(function(wk){
-      var isOpen = (wk.number === openIdx) ? ' open' : '';
-      html += '<details class="card week-card zone-'+wk.phase.zone+'" id="week-'+wk.number+'"'+isOpen+'>';
-      html += '<summary>';
-      html += '<div class="title-block">';
-      html += '<div class="row1"><span class="week-title">Semana '+wk.number+'</span><span class="phase-tag">'+esc(wk.phase.name)+'</span><span class="week-date" id="weekdate-'+wk.number+'">'+weekRangeLabel(wk.number)+'</span></div>';
-      html += '<div class="mini-bar"><div class="fill" id="weekbarfill-'+wk.number+'"></div></div>';
-      html += '</div>';
-      html += '<span class="chev">⌄</span>';
-      html += '</summary>';
-      html += '<div class="week-body">';
-      wk.days.forEach(function(d){
-        html += '<div class="day" id="day-'+wk.number+'-'+d.key+'">';
-        html += '<div class="day-head"><span class="dname">'+d.label+'</span><span class="dfocus">'+esc(d.focus)+'</span><span class="dcount" id="daycount-'+wk.number+'-'+d.key+'"></span><button class="day-toggle" data-week="'+wk.number+'" data-day="'+d.key+'">marcar dia</button></div>';
-        d.tasks.forEach(function(t){
-          html += '<div class="task" id="taskrow-'+t.taskId+'">'+
-                    '<input type="checkbox" id="'+t.taskId+'">'+
-                    '<label for="'+t.taskId+'">'+esc(t.label)+'</label>'+
-                  '</div>';
-        });
-        html += '</div>';
-      });
-      html += '</div>';
-      html += '</details>';
-    });
-    el.innerHTML = html;
-  }
-
-  function applyCheckedStateToDOM(){
-    ALL_TASK_IDS.forEach(function(taskId){
-      var cb = document.getElementById(taskId);
-      if (cb) cb.checked = !!state.checked[taskId];
-    });
-  }
-
-  // ---------- Progress computation ----------
-  function recomputeDay(weekNum, dayKey){
-    var dayEl = document.getElementById('day-'+weekNum+'-'+dayKey);
-    if (!dayEl) return {checked:0, total:0};
-    var boxes = dayEl.querySelectorAll('input[type=checkbox]');
-    var checked = 0;
-    boxes.forEach(function(cb){
-      var row = document.getElementById('taskrow-'+cb.id);
-      if (cb.checked){ checked++; if(row) row.classList.add('done'); }
-      else if (row) row.classList.remove('done');
-    });
-    var countEl = document.getElementById('daycount-'+weekNum+'-'+dayKey);
-    if (countEl) countEl.textContent = checked + '/' + boxes.length;
-    return {checked:checked, total:boxes.length};
-  }
-
-  function recomputeWeek(weekNum){
-    var weekEl = document.getElementById('week-'+weekNum);
-    if (!weekEl) return {checked:0, total:0};
-    var boxes = weekEl.querySelectorAll('input[type=checkbox]');
-    var checked = 0;
-    boxes.forEach(function(cb){ if (cb.checked) checked++; });
-    var total = boxes.length;
-    var pct = total ? Math.round((checked/total)*100) : 0;
-    var fillEl = document.getElementById('weekbarfill-'+weekNum);
-    if (fillEl) fillEl.style.width = pct + '%';
-    var zfill = document.getElementById('zonefill-'+weekNum);
-    if (zfill) zfill.style.height = pct + '%';
-    return {checked:checked, total:total};
-  }
-
-  function recomputeOverall(){
-    var checked = 0;
-    ALL_TASK_IDS.forEach(function(id){
-      var cb = document.getElementById(id);
-      if (cb && cb.checked) checked++;
-    });
-    var pct = TOTAL_TASKS ? Math.round((checked/TOTAL_TASKS)*100) : 0;
-    document.getElementById('heroPct').innerHTML = pct + '<span>%</span>';
-    document.getElementById('heroStats').textContent = checked + ' / ' + TOTAL_TASKS + ' tarefas concluídas';
-  }
-
-  function recomputeAll(){
-    WEEKS.forEach(function(wk){
-      wk.days.forEach(function(d){ recomputeDay(wk.number, d.key); });
-      recomputeWeek(wk.number);
-    });
-    recomputeOverall();
-  }
-
-  // ---------- Events ----------
-  function onWeeksChange(e){
-    var target = e.target;
-    if (target && target.matches('input[type=checkbox]')){
-      state.checked[target.id] = target.checked;
-      saveState();
-      var parts = target.id.split('-'); // w{n}-{day}-{task}
-      var weekNum = parseInt(parts[0].slice(1), 10);
-      var dayKey = parts[1];
-      recomputeDay(weekNum, dayKey);
-      recomputeWeek(weekNum);
-      recomputeOverall();
-    }
-  }
-
-  function onWeeksClick(e){
-    var btn = e.target.closest ? e.target.closest('.day-toggle') : null;
-    if (btn){
-      var weekNum = parseInt(btn.getAttribute('data-week'), 10);
-      var dayKey = btn.getAttribute('data-day');
-      var dayEl = document.getElementById('day-'+weekNum+'-'+dayKey);
-      var boxes = dayEl.querySelectorAll('input[type=checkbox]');
-      var allChecked = true;
-      boxes.forEach(function(cb){ if (!cb.checked) allChecked = false; });
-      boxes.forEach(function(cb){ cb.checked = !allChecked; state.checked[cb.id] = cb.checked; });
-      saveState();
-      recomputeDay(weekNum, dayKey);
-      recomputeWeek(weekNum);
-      recomputeOverall();
-    }
-  }
-
-  function onZonebarClick(e){
-    var btn = e.target.closest ? e.target.closest('button[data-jump]') : null;
-    if (!btn) return;
-    var weekNum = btn.getAttribute('data-jump');
-    var details = document.getElementById('week-'+weekNum);
-    if (details){
-      details.open = true;
-      details.scrollIntoView({behavior:'smooth', block:'start'});
-    }
-  }
-
-  function refreshAllDateLabels(){
-    WEEKS.forEach(function(wk){
-      var el = document.getElementById('weekdate-'+wk.number);
-      if (el) el.textContent = weekRangeLabel(wk.number);
-    });
-  }
-
-  function init(){
-    loadState().then(function(){
-      renderZonebar();
-      renderWeeks();
-      applyCheckedStateToDOM();
-      recomputeAll();
-      if (state.startDate) document.getElementById('startDate').value = state.startDate;
-      setStorageStatus(storageAvailable ? 'Salvo neste navegador' : 'Sem salvamento persistente — use exportar backup');
-
-      document.getElementById('weeks').addEventListener('change', onWeeksChange);
-      document.getElementById('weeks').addEventListener('click', onWeeksClick);
-      document.getElementById('zonebar').addEventListener('click', onZonebarClick);
-
-      document.getElementById('applyDate').addEventListener('click', function(){
-        var val = document.getElementById('startDate').value;
-        state.startDate = val || null;
-        saveState();
-        refreshAllDateLabels();
-        var idx = currentWeekIndex();
-        var d = document.getElementById('week-'+idx);
-        if (d){ d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); }
-      });
-
-      document.getElementById('resetBtn').addEventListener('click', function(){
-        if (!confirm('Isso vai apagar todo o progresso marcado nas 12 semanas. Continuar?')) return;
-        state.checked = {};
-        saveState();
-        applyCheckedStateToDOM();
-        recomputeAll();
-      });
-
-      document.getElementById('exportBtn').addEventListener('click', exportBackup);
-
-      document.getElementById('importBtn').addEventListener('click', function(){
-        document.getElementById('importFile').click();
-      });
-      document.getElementById('importFile').addEventListener('change', function(e){
-        var file = e.target.files && e.target.files[0];
-        if (file) importBackupFile(file);
-        e.target.value = '';
-      });
-    });
-  }
-
-  if (document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-</script>
 </body>
 </html>
